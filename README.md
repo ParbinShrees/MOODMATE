@@ -128,9 +128,9 @@ server. Both the browser and ESP32 connect to the Render backend.
    `https://moodmate-2oz9.onrender.com/health`; `robotOnline` should become `true` after
    the ESP32 connects. The controller will then show **Robot online**.
 
-The firmware verifies Render's TLS certificate using the included ISRG Root X1
-certificate. If Render changes the certificate authority for its service
-domain, update `SERVER_CA_CERT` in `config.h` to the correct trusted root CA.
+The firmware verifies Render's current TLS certificate using the included GTS
+Root R4 certificate. If Render changes the certificate authority for its
+service domain, update the trusted root in `firmware/include/gts_root_r4.h`.
 The WebSocket backend has no login or authorization; anyone who can reach the
 backend can send commands. Do not use it for a public, untrusted audience.
 
