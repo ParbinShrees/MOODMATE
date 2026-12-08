@@ -61,16 +61,18 @@ If Windows Firewall asks whether Node.js can communicate on a network, allow it 
 ## Step 3 - Configure the ESP32-C3
 
 Copy `firmware/include/config.local.h.example` to
-`firmware/include/config.local.h` and edit the Wi-Fi details and laptop IP:
+`firmware/include/config.local.h`. For a local server, use your Wi-Fi details
+and laptop IP:
 
 ```cpp
 #define WIFI_SSID     "YOUR_WIFI_NAME"
 #define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
-#define SERVER_IP     "192.168.1.100"
+#define SERVER_HOST   "192.168.1.100"
+#define SERVER_PORT   3000
+#define SERVER_USE_TLS 0
 ```
 
-Replace the Wi-Fi details and `SERVER_IP` with your own values. The laptop and ESP32 must be on the same Wi-Fi network. Do not use `localhost` for `SERVER_IP`.
-The local settings file is ignored by Git so your Wi-Fi password is not uploaded.
+Replace the Wi-Fi details and server host with your own values. The laptop and ESP32 must be on the same Wi-Fi network. Do not use `localhost` as the server host. The local settings file is ignored by Git so your Wi-Fi password is not uploaded.
 
 Check these pins against your actual wires:
 
@@ -107,12 +109,38 @@ Example only: `http://192.168.1.100:3000`
 
 Use the web page to choose Happy, Sad, Angry, Sleepy, Surprised, Excited, Love, or Calm; switch between Face, Clock, and Message; or type a custom message.
 
+## Deploy the controller on Vercel and backend on Render
+
+Vercel serves the static controller, while Render runs the persistent WebSocket
+server. Both the browser and ESP32 connect to the Render backend.
+
+1. In Render, create a Blueprint deployment from this repository and apply
+   `render.yaml`. Wait for the `moodmate-backend` web service to become live.
+   Render will give it an HTTPS URL, such as
+   `https://moodmate-backend.onrender.com`.
+2. In Vercel, set the project root directory to `backend/public` and redeploy.
+   Set `window.MOODMATE_BACKEND_URL` in `config.js` to the Render HTTPS origin
+   (no trailing slash), then push the change so Vercel redeploys the controller.
+3. In `firmware/include/config.local.h`, set `SERVER_HOST` to the Render
+   hostname only (no `https://`), `SERVER_PORT` to `443`, and `SERVER_USE_TLS`
+   to `1`. Keep your Wi-Fi credentials in this ignored local file.
+4. Build and upload the firmware again. Open
+   `https://YOUR_RENDER_HOST/health`; `robotOnline` should become `true` after
+   the ESP32 connects. The controller will then show **Robot online**.
+
+The firmware verifies Render's TLS certificate using the included ISRG Root X1
+certificate. If Render changes the certificate authority for its service
+domain, update `SERVER_CA_CERT` in `config.h` to the correct trusted root CA.
+The WebSocket backend has no login or authorization; anyone who can reach the
+backend can send commands. Do not use it for a public, untrusted audience.
+
 ## Troubleshooting
 
 - **Blank screen:** verify 3V3/GND, SDA/SCL wiring, GPIO definitions, I2C OLED type, and address. Power alone does not display a face; the ESP32 program must initialise the display.
 - **OLED says SCK:** if it has four pins, SCK may be the I2C clock pin (SCL). If it has seven pins, it is likely SPI; stop and confirm the exact module before using this code.
-- **Robot offline:** check Wi-Fi SSID/password, laptop IP in `SERVER_IP`, Windows Firewall, and that both devices share the same network.
-- **Phone page opens but does not control robot:** check the serial monitor for `Connected to MoodMate Node.js server`.
+- **Robot offline (local setup):** check Wi-Fi SSID/password, `SERVER_HOST`, Windows Firewall, and that both devices share the same network.
+- **Robot offline (Vercel + Render):** check that `config.js` points at the Render HTTPS origin, the ESP32 uses the Render hostname on port 443 with TLS enabled, and the Render `/health` endpoint responds.
+- **Phone page opens but does not control robot:** check the serial monitor for `Connected to MoodMate WebSocket server`.
 - **Wrong display controller:** many modules are SSD1306, but some are SH1106. Confirm the controller marking or product listing.
 
 ## Supported commands
@@ -125,8 +153,13 @@ WebSocket JSON messages sent from the browser to Node.js and then ESP32:
 {"type":"set_message","message":"You are amazing!"}
 ```
 
-This is a local-network prototype. It has no login or encryption. Use it only on a trusted private network; do not port-forward it to the public internet.
+There is no login or authorization. Local `ws://` connections are unencrypted;
+hosted `wss://` connections use TLS, but anyone who can reach the backend can
+still send commands. Do not expose it to an untrusted audience.
 
-## Vercel deployment note
+## Hosting note
 
-The backend runs a persistent Express server with WebSocket connections for the browser and ESP32. Vercel's serverless functions do not provide this persistent WebSocket server, so deploying this project to Vercel as-is will not enable robot control. Host the backend on a service that supports long-running Node.js WebSocket servers; the static controller can be hosted separately.
+Vercel serverless functions do not provide the persistent WebSocket server used
+by the ESP32 and controller. Deploying the backend to Vercel alone will leave
+the robot offline; use the Render + Vercel setup above or another host that
+supports persistent Node.js WebSocket connections.

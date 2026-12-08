@@ -290,13 +290,20 @@ void connectWiFi() {
 
 void connectWebSocket() {
   if (WiFi.status() != WL_CONNECTED) return;
-  websocketUrl = "ws://" + String(SERVER_IP) + ":" + String(SERVER_PORT) + "/esp32";
+  websocketUrl = String(SERVER_USE_TLS ? "wss://" : "ws://") + String(SERVER_HOST) +
+    ":" + String(SERVER_PORT) + "/esp32";
   Serial.print("Connecting to Node.js: ");
   Serial.println(websocketUrl);
-  bool connected = wsClient.connect(websocketUrl);
+  bool connected;
+#if SERVER_USE_TLS
+  wsClient.setCACert(SERVER_CA_CERT);
+  connected = wsClient.connectSecure(SERVER_HOST, SERVER_PORT, "/esp32");
+#else
+  connected = wsClient.connect(SERVER_HOST, SERVER_PORT, "/esp32");
+#endif
   if (connected) {
     wsConnected = true;
-    Serial.println("Connected to MoodMate Node.js server");
+    Serial.println("Connected to MoodMate WebSocket server");
     sendDeviceStatus();
   } else {
     wsConnected = false;

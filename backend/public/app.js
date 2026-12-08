@@ -77,8 +77,12 @@ function selectMode(mode) {
 }
 
 function connect() {
-  const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-  socket = new WebSocket(`${protocol}//${location.host}/client`);
+  const backendUrl = new URL(window.MOODMATE_BACKEND_URL || location.origin);
+  backendUrl.protocol = backendUrl.protocol === 'https:' ? 'wss:' : 'ws:';
+  backendUrl.pathname = '/client';
+  backendUrl.search = '';
+  backendUrl.hash = '';
+  socket = new WebSocket(backendUrl.toString());
 
   socket.addEventListener('open', () => {
     reconnectDelay = 1000;
