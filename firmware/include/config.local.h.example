@@ -2,6 +2,6 @@
 
 #define WIFI_SSID     "YOUR_WIFI_NAME"
 #define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
-#define SERVER_HOST   "your-service.onrender.com"
+#define SERVER_HOST   "moodmate-2oz9.onrender.com"
 #define SERVER_PORT   443
 #define SERVER_USE_TLS 1

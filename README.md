@@ -125,7 +125,7 @@ server. Both the browser and ESP32 connect to the Render backend.
    hostname only (no `https://`), `SERVER_PORT` to `443`, and `SERVER_USE_TLS`
    to `1`. Keep your Wi-Fi credentials in this ignored local file.
 4. Build and upload the firmware again. Open
-   `https://YOUR_RENDER_HOST/health`; `robotOnline` should become `true` after
+   `https://moodmate-2oz9.onrender.com/health`; `robotOnline` should become `true` after
    the ESP32 connects. The controller will then show **Robot online**.
 
 The firmware verifies Render's TLS certificate using the included ISRG Root X1
@@ -159,7 +159,7 @@ still send commands. Do not expose it to an untrusted audience.
 
 ## Hosting note
 
-Vercel serverless functions do not provide the persistent WebSocket server used
-by the ESP32 and controller. Deploying the backend to Vercel alone will leave
-the robot offline; use the Render + Vercel setup above or another host that
-supports persistent Node.js WebSocket connections.
+This repository deploys the controller as static files on Vercel and runs its
+Express WebSocket server as a Render web service. The static Vercel deployment
+does not serve the `/client` or `/esp32` WebSocket endpoints. Keep both the
+browser and ESP32 pointed at the same Render backend.
