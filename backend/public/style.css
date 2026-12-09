@@ -26,10 +26,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-lineca
 .topbar, .brand, .section-heading, .preview-caption, .message-footer, footer { display: flex; align-items: center; justify-content: space-between; }
 .topbar { min-height: 54px; gap: 16px; }
 .brand { justify-content: flex-start; gap: 12px; color: inherit; text-decoration: none; }
-.brand-mark { display: grid; width: 42px; height: 42px; grid-template-columns: repeat(2, 7px); grid-template-rows: repeat(2, 7px); align-content: center; justify-content: center; gap: 3px; border-radius: 14px; background: var(--orange); transform: rotate(-4deg); }
-.brand-mark span { border-radius: 2px; background: var(--espresso); }
-.brand-mark span:nth-child(2) { border-radius: 50%; }
-.brand-mark span:nth-child(3) { border-radius: 50%; }
+.brand-logo { display: block; width: 54px; height: 54px; flex: 0 0 auto; object-fit: contain; }
 .brand-kicker { display: block; margin-bottom: 2px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .14em; }
 .brand-name { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.045em; }
 .connection-pill { display: inline-flex; min-height: 40px; align-items: center; gap: 9px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
@@ -196,7 +193,7 @@ footer { gap: 12px; padding: 22px 4px 0; color: var(--muted); font-size: 10px; }
   .app-shell { width: min(100% - 22px, 440px); padding-top: max(10px, env(safe-area-inset-top)); }
   .topbar { min-height: 48px; }
   .brand { gap: 9px; }
-  .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
+  .brand-logo { width: 48px; height: 48px; }
   .brand-kicker { font-size: 8px; }
   .brand-name { font-size: 17px; }
   .connection-pill { min-height: 36px; gap: 7px; padding: 0 10px; font-size: 10px; }
