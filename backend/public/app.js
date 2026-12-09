@@ -18,7 +18,7 @@ const faceNames = {
   happy: 'Happy face', sad: 'Sad face', angry: 'Angry face', sleepy: 'Sleepy face',
   surprised: 'Surprised face', excited: 'Excited face', love: 'Love face', neutral: 'Calm face'
 };
-const modeNames = { face: 'Face mode', clock: 'Clock mode', message: 'Message mode' };
+const modeNames = { face: 'Face mode', clock: 'Clock mode', message: 'Note mode' };
 
 function showToast(message) {
   toastElement.textContent = message;
@@ -32,6 +32,7 @@ function setConnection(online, label) {
   connectionPill.classList.toggle('online', online);
   connectionPill.classList.toggle('offline', !online && label === 'Robot offline');
   connectionText.textContent = label || (online ? 'Robot online' : 'Robot offline');
+  connectionPill.setAttribute('aria-label', `MoodMate connection: ${connectionText.textContent}`);
 }
 
 function updatePreview() {
@@ -40,7 +41,10 @@ function updatePreview() {
   const previewMessage = messageInput.value.trim() || 'You have got this.';
   robotScreen.dataset.message = previewMessage;
   robotScreen.querySelector('.screen-message strong').textContent = previewMessage;
-  robotScreen.setAttribute('aria-label', `${faceNames[currentFace] || 'Robot face'} preview`);
+  const screenLabel = currentMode === 'face'
+    ? `${faceNames[currentFace] || 'Robot face'} preview`
+    : `${modeNames[currentMode] || 'Display'} preview`;
+  robotScreen.setAttribute('aria-label', screenLabel);
   previewFaceName.textContent = faceNames[currentFace] || 'Robot face';
   previewModeName.textContent = modeNames[currentMode] || 'Face mode';
   document.querySelectorAll('.face-button').forEach((button) => {
@@ -50,6 +54,11 @@ function updatePreview() {
   });
   document.querySelectorAll('.mode-button').forEach((button) => {
     const active = button.dataset.mode === currentMode;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  document.querySelectorAll('.mood-chip').forEach((button) => {
+    const active = button.dataset.mood === currentFace;
     button.classList.toggle('active', active);
     button.setAttribute('aria-pressed', String(active));
   });
@@ -86,7 +95,7 @@ function connect() {
 
   socket.addEventListener('open', () => {
     reconnectDelay = 1000;
-    setConnection(robotOnline, robotOnline ? 'Robot online' : 'Controller connected · waiting for robot');
+    setConnection(robotOnline, robotOnline ? 'Robot online' : 'Waiting for MoodMate');
   });
 
   socket.addEventListener('message', (event) => {
@@ -111,7 +120,7 @@ function connect() {
   });
 
   socket.addEventListener('close', () => {
-    setConnection(false, 'Reconnecting…');
+    setConnection(false, 'Reconnecting...');
     setTimeout(connect, reconnectDelay);
     reconnectDelay = Math.min(reconnectDelay * 1.7, 10000);
   });

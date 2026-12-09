@@ -3,90 +3,123 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f5f5f7" />
-  <title>MoodMate | Desk Robot</title>
+  <meta name="theme-color" content="#fff5e9" />
+  <meta name="description" content="A playful, pocket-sized controller for your MoodMate desk companion." />
+  <title>MoodMate | Your desk companion</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
-      <div class="brand-wrap">
-        <div class="brand-icon" aria-hidden="true">M</div>
-        <div>
-          <p class="eyebrow">A COMPANION FOR YOUR DESK</p>
-          <h1>MoodMate</h1>
-        </div>
+      <a class="brand" href="/" aria-label="MoodMate home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-copy"><span class="brand-kicker">YOUR DESK COMPANION</span><span class="brand-name">MoodMate</span></span>
+      </a>
+      <div class="connection-pill" id="connectionPill" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span><span id="connectionText">Connecting…</span>
       </div>
-      <div class="connection-pill" id="connectionPill"><span class="status-dot"></span><span id="connectionText">Connecting...</span></div>
     </header>
 
-    <section class="preview-card">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">LIVE PREVIEW</p>
-          <h2>Your MoodMate</h2>
+    <section class="intro" aria-labelledby="welcomeTitle">
+      <p class="eyebrow">A LITTLE MOOD BOOST</p>
+      <h1 id="welcomeTitle">Make your MoodMate<br class="wide-break" /> feel like you.</h1>
+      <p class="intro-copy">Pick a face, set the scene, or send a note. Your desk buddy is ready.</p>
+    </section>
+
+    <div class="dashboard">
+      <section class="preview-card" aria-labelledby="previewTitle">
+        <div class="section-heading preview-heading">
+          <div>
+            <p class="eyebrow">LIVE PREVIEW</p>
+            <h2 id="previewTitle">Your MoodMate</h2>
+          </div>
+          <span class="screen-label"><span class="screen-dot" aria-hidden="true"></span> 128 × 64 OLED</span>
         </div>
-        <span class="screen-label"><span class="screen-dot"></span> 128 x 64 OLED</span>
-      </div>
-      <div class="robot-screen" id="robotScreen" role="img" aria-label="Happy face preview">
-        <div class="pixel-head" aria-hidden="true">
-          <span class="pixel-eye left-eye"></span>
-          <span class="pixel-eye right-eye"></span>
-          <span class="pixel-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="tear-mark" aria-hidden="true"></span>
+
+        <div class="robot-screen" id="robotScreen" data-face="happy" data-mode="face" role="img" aria-label="Happy face preview">
+          <div class="pixel-head" aria-hidden="true">
+            <span class="pixel-eye left-eye"></span>
+            <span class="pixel-eye right-eye"></span>
+            <span class="pixel-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="tear-mark"></span>
+          </div>
+          <span class="z-mark" aria-hidden="true">Z</span>
+          <div class="screen-clock" aria-hidden="true"><strong>12:48</strong><span>MON | 08 DEC</span></div>
+          <div class="screen-message" aria-hidden="true"><span>A NOTE FOR YOU</span><strong>You have got this.</strong></div>
         </div>
-        <span class="z-mark" aria-hidden="true">Z</span>
-        <div class="screen-clock" aria-hidden="true"><strong>12:48</strong><span>MON | 08 DEC</span></div>
-        <div class="screen-message" aria-hidden="true"><span>A NOTE FOR YOU</span><strong>You have got this.</strong></div>
+
+        <div class="preview-caption">
+          <span class="preview-current" id="previewFaceName">Happy face</span>
+          <span id="previewModeName">Face mode</span>
+        </div>
+
+        <div class="mode-section">
+          <div class="subheading-row">
+            <div><p class="eyebrow">ON THE SCREEN</p><h3>Choose a display</h3></div>
+          </div>
+          <div class="mode-grid" role="group" aria-label="Display mode">
+            <button class="mode-button active" type="button" data-mode="face" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M9 10h.01M15 10h.01M9 15c1.7 1.5 4.3 1.5 6 0"/></svg><span>Face</span>
+            </button>
+            <button class="mode-button" type="button" data-mode="clock" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span>Clock</span>
+            </button>
+            <button class="mode-button" type="button" data-mode="message" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v11H9l-4 3z"/><path d="M8 9h8M8 12h5"/></svg><span>Note</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="control-stack">
+        <section class="panel face-panel" aria-labelledby="faceTitle">
+          <div class="section-heading">
+            <div><p class="eyebrow">PICK A PERSONALITY</p><h2 id="faceTitle">Choose a face</h2></div>
+            <span class="count-badge">08</span>
+          </div>
+          <p class="section-help">Tap one to change your robot’s expression.</p>
+          <div class="face-grid" id="faceGrid" role="group" aria-label="Robot expressions">
+            <button class="face-button active" type="button" data-face="happy" aria-pressed="true"><span class="face-avatar" data-face="happy" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Happy</span></button>
+            <button class="face-button" type="button" data-face="sad" aria-pressed="false"><span class="face-avatar" data-face="sad" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Sad</span></button>
+            <button class="face-button" type="button" data-face="angry" aria-pressed="false"><span class="face-avatar" data-face="angry" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Angry</span></button>
+            <button class="face-button" type="button" data-face="sleepy" aria-pressed="false"><span class="face-avatar" data-face="sleepy" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Sleepy</span></button>
+            <button class="face-button" type="button" data-face="surprised" aria-pressed="false"><span class="face-avatar" data-face="surprised" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Surprised</span></button>
+            <button class="face-button" type="button" data-face="excited" aria-pressed="false"><span class="face-avatar" data-face="excited" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Excited</span></button>
+            <button class="face-button" type="button" data-face="love" aria-pressed="false"><span class="face-avatar" data-face="love" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Love</span></button>
+            <button class="face-button" type="button" data-face="neutral" aria-pressed="false"><span class="face-avatar" data-face="neutral" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Calm</span></button>
+          </div>
+        </section>
+
+        <section class="panel mood-panel" aria-labelledby="moodTitle">
+          <div class="section-heading">
+            <div><p class="eyebrow">QUICK MOOD</p><h2 id="moodTitle">How are you feeling?</h2></div>
+          </div>
+          <p class="section-help">Choose a mood and we’ll match the face.</p>
+          <div class="mood-row" role="group" aria-label="Quick mood selection">
+            <button class="mood-chip" type="button" data-mood="happy">Good</button>
+            <button class="mood-chip" type="button" data-mood="sad">Low</button>
+            <button class="mood-chip" type="button" data-mood="sleepy">Tired</button>
+            <button class="mood-chip" type="button" data-mood="excited">Excited</button>
+            <button class="mood-chip" type="button" data-mood="neutral">Calm</button>
+          </div>
+        </section>
       </div>
-      <div class="preview-caption"><span id="previewFaceName">Happy face</span><span id="previewModeName">Face mode</span></div>
+    </div>
+
+    <section class="panel message-panel" aria-labelledby="messageTitle">
+      <div class="message-copy">
+        <p class="eyebrow">A NOTE FROM YOU</p>
+        <h2 id="messageTitle">Send a little kindness</h2>
+        <p class="section-help">Write something sweet for MoodMate to show.</p>
+      </div>
+      <div class="message-compose">
+        <label class="sr-only" for="messageInput">Message for MoodMate</label>
+        <textarea id="messageInput" maxlength="84" rows="2" placeholder="You’ve got this. Keep going!"></textarea>
+        <div class="message-footer"><span id="charCount" aria-live="polite">0 / 84</span><button class="primary-button" type="button" id="sendMessage"><span>Send note</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 15-7-5 14-3-6zM11 13l8-8"/></svg></button></div>
+      </div>
     </section>
 
-    <section class="panel face-panel">
-      <div class="section-heading">
-        <div><p class="eyebrow">EXPRESSIONS</p><h2>Choose a face</h2></div>
-      </div>
-      <div class="face-grid" id="faceGrid">
-        <button class="face-button active" data-face="happy" aria-pressed="true"><span class="face-avatar" data-face="happy" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Happy</span></button>
-        <button class="face-button" data-face="sad" aria-pressed="false"><span class="face-avatar" data-face="sad" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Sad</span></button>
-        <button class="face-button" data-face="angry" aria-pressed="false"><span class="face-avatar" data-face="angry" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Angry</span></button>
-        <button class="face-button" data-face="sleepy" aria-pressed="false"><span class="face-avatar" data-face="sleepy" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Sleepy</span></button>
-        <button class="face-button" data-face="surprised" aria-pressed="false"><span class="face-avatar" data-face="surprised" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Surprised</span></button>
-        <button class="face-button" data-face="excited" aria-pressed="false"><span class="face-avatar" data-face="excited" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Excited</span></button>
-        <button class="face-button" data-face="love" aria-pressed="false"><span class="face-avatar" data-face="love" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Love</span></button>
-        <button class="face-button" data-face="neutral" aria-pressed="false"><span class="face-avatar" data-face="neutral" aria-hidden="true"><span class="avatar-eye left-eye"></span><span class="avatar-eye right-eye"></span><span class="avatar-mouth"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span>Calm</span></button>
-      </div>
-    </section>
-
-    <section class="panel mode-panel">
-      <div class="section-heading"><div><p class="eyebrow">DISPLAY</p><h2>What should it show?</h2></div></div>
-      <div class="mode-grid">
-        <button class="mode-button active" data-mode="face" aria-pressed="true"><span aria-hidden="true">◉</span><b>Face</b></button>
-        <button class="mode-button" data-mode="clock" aria-pressed="false"><span aria-hidden="true">◷</span><b>Clock</b></button>
-        <button class="mode-button" data-mode="message" aria-pressed="false"><span aria-hidden="true">✉</span><b>Message</b></button>
-      </div>
-    </section>
-
-    <section class="panel message-panel">
-      <div class="section-heading"><div><p class="eyebrow">A NOTE FOR MOODMATE</p><h2>Send a message</h2></div></div>
-      <label class="sr-only" for="messageInput">Message for the robot</label>
-      <textarea id="messageInput" maxlength="84" rows="2" placeholder="You are amazing. Keep smiling!"></textarea>
-      <div class="message-footer"><span id="charCount">0 / 84 characters</span><button class="primary-button" id="sendMessage">Send message</button></div>
-    </section>
-
-    <section class="panel mood-panel">
-      <div class="section-heading"><div><p class="eyebrow">YOUR CHECK-IN</p><h2>How are you feeling?</h2></div></div>
-      <p class="helper-text">Choose a mood and MoodMate will match your expression.</p>
-      <div class="mood-row">
-        <button class="mood-chip" data-mood="happy">Good</button>
-        <button class="mood-chip" data-mood="sad">Sad</button>
-        <button class="mood-chip" data-mood="angry">Angry</button>
-        <button class="mood-chip" data-mood="sleepy">Tired</button>
-        <button class="mood-chip" data-mood="excited">Excited</button>
-      </div>
-    </section>
-
-    <footer><span>MoodMate</span><span>A little company for your day.</span></footer>
+    <footer><span class="footer-brand">MoodMate</span><span>Small screen. Big feelings.</span></footer>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
   <script src="/config.js"></script>
