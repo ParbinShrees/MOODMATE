@@ -16,7 +16,7 @@ let toastTimer = null;
 
 const faceNames = {
   happy: 'Happy face', sad: 'Sad face', angry: 'Angry face', sleepy: 'Sleepy face',
-  surprised: 'Surprised face', excited: 'Excited face', love: 'Love face', neutral: 'Calm face'
+  surprised: 'Surprised face', excited: 'Sparkle face', love: 'Love face', neutral: 'Wink face'
 };
 const modeNames = { face: 'Face mode', clock: 'Clock mode', message: 'Note mode' };
 

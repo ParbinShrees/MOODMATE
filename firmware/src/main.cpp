@@ -55,7 +55,7 @@ void drawFace(const String &face) {
   const bool surprised = face == "surprised";
   const bool sad = face == "sad";
   const bool love = face == "love";
-  const bool calm = face == "neutral";
+  const bool neutral = face == "neutral";
 
   if (love) {
     // Pixel hearts built from chunky rectangles so the OLED and browser share a style.
@@ -68,9 +68,20 @@ void drawFace(const String &face) {
       display.fillRect(hx + 5, heartY + 10, 5, 3, ink);
     };
     heart(x + 7); heart(x + 36);
-  } else if (surprised || excited) {
-    const int eyeY = y + 17 + (excited ? ((now / 350) % 2) : 0);
-    const int eyeH = surprised ? (16 + ((now / 450) % 2) * 2) : 15;
+  } else if (excited) {
+    auto star = [&](int starX, int starY) {
+      display.fillRect(starX - 1, starY - 4, 3, 9, ink);
+      display.fillRect(starX - 4, starY - 1, 9, 3, ink);
+      display.drawPixel(starX - 3, starY - 3, ink);
+      display.drawPixel(starX + 3, starY - 3, ink);
+      display.drawPixel(starX - 3, starY + 3, ink);
+      display.drawPixel(starX + 3, starY + 3, ink);
+    };
+    star(x + 16, y + 26);
+    star(x + 42, y + 26);
+  } else if (surprised) {
+    const int eyeY = y + 17;
+    const int eyeH = 16 + ((now / 450) % 2) * 2;
     display.fillRect(x + 11, eyeY, 10, eyeH, ink);
     display.fillRect(x + 37, eyeY, 10, eyeH, ink);
   } else if (angry) {
@@ -92,10 +103,13 @@ void drawFace(const String &face) {
       display.drawPixel(x + 48, tearY, ink);
       display.fillRect(x + 48, tearY + 1, 2, 3, ink);
     }
+  } else if (neutral) {
+    display.drawLine(x + 10, y + 27, x + 16, y + 30, ink);
+    display.drawLine(x + 16, y + 30, x + 22, y + 27, ink);
+    display.fillRect(x + 37, y + 20, 11, 14, ink);
   } else {
-    const int eyeY = (sleepy || calm || blinkNow) ? y + 27 : y + 20;
-    const int breath = calm ? ((now / 900) % 2) : 0;
-    const int eyeH = (sleepy || blinkNow) ? 3 : (calm ? 3 + breath : 14);
+    const int eyeY = (sleepy || blinkNow) ? y + 27 : y + 20;
+    const int eyeH = (sleepy || blinkNow) ? 3 : 14;
     display.fillRect(x + 11, eyeY, 11, eyeH, ink);
     display.fillRect(x + 36, eyeY, 11, eyeH, ink);
   }
@@ -105,7 +119,7 @@ void drawFace(const String &face) {
     const int mouthH = 9 + ((now / 450) % 2) * 2;
     display.fillRect(x + 25, y + 43, 9, mouthH, ink);
     display.fillRect(x + 28, y + 45, 3, mouthH - 4, SSD1306_BLACK);
-  } else if (angry || calm || sleepy) {
+  } else if (angry || sleepy) {
     display.fillRect(x + 22, y + (angry ? 46 : 47), 14, 3, ink);
     if (sleepy) {
       // Two staggered z's float upward in a loop.
